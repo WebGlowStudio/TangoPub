@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Srećna Nova 2027 · Tango Pub</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Oswald';src:url('assets/fonts/oswald.woff2') format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:'Barlow';src:url('assets/fonts/barlow-regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow';src:url('assets/fonts/barlow-semibold.woff2') format('woff2');font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0B0C0E;color:#F4F2ED;font-family:'Barlow',system-ui,sans-serif;overflow-x:clip}
+body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px}
+.stage{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.beam{position:absolute;top:-10%;width:26vw;height:130%;background:linear-gradient(to bottom,rgba(244,242,237,.16),rgba(244,242,237,0) 75%);transform-origin:top center;opacity:0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.open .beam{animation:sweep 7s ease-in-out infinite}
+.beam.b1{left:6%;--a:-18deg}.beam.b2{left:38%;--a:6deg;animation-delay:-2.3s!important}.beam.b3{right:6%;--a:20deg;animation-delay:-4.6s!important}
+@keyframes sweep{0%,100%{opacity:.55;transform:rotate(calc(var(--a) - 10deg))}50%{opacity:.9;transform:rotate(calc(var(--a) + 10deg))}}
+.spark{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#C8A45D;opacity:0}
+.open .spark{animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
+.card{position:relative;z-index:1;width:min(460px,100%);background:#0F1012;border:1px solid rgba(244,242,237,.28);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.perf{position:absolute;left:0;right:0;height:12px;background-image:radial-gradient(circle,#0B0C0E 4px,transparent 4.5px);background-size:22px 12px;background-position:center}
+.perf.t{top:-6px}.perf.b{bottom:-6px}
+.inner{padding:34px 30px 30px}
+.pass-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(244,242,237,.18);padding-bottom:16px;margin-bottom:22px}
+.pass-head .crest{width:64px;height:64px}
+.pass-meta{text-align:right;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;color:#A3A6AB;line-height:1.6}
+.pass-meta b{display:block;color:#F4F2ED;font-size:15px;letter-spacing:.2em}
+h1,h2{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;margin:0;line-height:1;font-weight:700}
+
+/* closed */
+.closed{text-align:center}
+.closed h1{font-size:40px;letter-spacing:.04em;margin-bottom:8px}
+.closed p{color:#A3A6AB;margin:0 0 22px;font-size:16px}
+.pick-wrap{position:relative;width:210px;height:230px;margin:0 auto 8px}
+.pick-wrap svg{width:100%;height:100%;display:block;transition:transform .5s}
+.pick-wrap.pluck svg{transform:rotate(-4deg) scale(1.03)}
+.strings{position:relative;height:118px;margin:6px 0 22px;display:flex;justify-content:space-between;padding:0 26px;cursor:pointer;border-top:6px solid #2a2d32;border-bottom:6px solid #2a2d32;background:#141619}
+.str{position:relative;width:22px;display:flex;justify-content:center}
+.str i{display:block;width:calc(1.2px + var(--i) * .55px);height:100%;background:linear-gradient(#d9d7d1,#f4f2ed,#b9b7b1)}
+.str.vib i{animation:vib .55s ease-out}
+@keyframes vib{0%,100%{transform:translateX(0)}15%{transform:translateX(-5px)}35%{transform:translateX(4px)}55%{transform:translateX(-3px)}75%{transform:translateX(2px)}}
+.hint{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#A3A6AB;margin:-10px 0 18px!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border:1px solid #F4F2ED;background:#F4F2ED;color:#0F1012;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:17px;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:#C8A45D;border-color:#C8A45D}
+.btn-line{background:transparent;color:#F4F2ED}
+.btn-line:hover{background:rgba(244,242,237,.08);color:#F4F2ED;border-color:#F4F2ED}
+.counter{margin-top:14px;font-size:14px;color:#A3A6AB;min-height:20px}
+
+/* open */
+.opened{display:none;text-align:center}
+.open .closed{display:none}
+.open .opened{display:block;animation:reveal .8s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.year{font-family:'Oswald',sans-serif;font-weight:700;font-size:118px;line-height:.9;letter-spacing:.02em;margin:6px 0 4px;color:#F4F2ED}
+.year span{color:transparent;-webkit-text-stroke:2px #C8A45D}
+.opened h2{font-size:44px;letter-spacing:.03em}
+.opened .sub{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.22em;color:#C8A45D;font-size:15px;margin:12px 0 16px}
+.opened p.msg{color:#D6D6D2;font-size:17px;line-height:1.6;margin:0 auto 22px;max-width:360px}
+.gig{border:1px solid rgba(244,242,237,.22);margin:0 0 22px;text-align:left}
+.gig div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid rgba(244,242,237,.14);font-size:15.5px}
+.gig div:last-child{border-bottom:0}
+.gig b{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.gig span{color:#C8A45D;font-family:'Oswald',sans-serif;letter-spacing:.06em;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.actions .btn{flex:1 1 160px;font-size:15px;padding:12px 16px}
+.sign{margin-top:22px;padding-top:16px;border-top:1px solid rgba(244,242,237,.18);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#A3A6AB}
+.demo{position:relative;z-index:1;position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#7d8086;letter-spacing:.04em}
+@media (min-width:421px) and (max-height:900px){body{padding:14px}.inner{padding:22px 28px 22px}.pass-head{padding-bottom:12px;margin-bottom:14px}.pass-head .crest{width:54px;height:54px}.closed h1{font-size:34px}.closed p{margin-bottom:12px}.pick-wrap{width:160px;height:176px}.strings{height:84px;margin-bottom:14px}.hint{margin-bottom:12px!important}.btn{min-height:48px}.demo{bottom:4px}}
+@media (max-width:420px){.inner{padding:28px 20px 26px}.closed h1{font-size:34px}.year{font-size:96px}.opened h2{font-size:38px}.pick-wrap{width:180px;height:198px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.open .beam{opacity:.5}}
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true">
+  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+</div>
+<main class="card" id="card">
+  <div class="perf t" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="pass-head">
+      <svg class="crest" viewBox="0 0 240 240" role="img" aria-label="Grb Tango Pub: crni krug sa belom električnom gitarom i natpisom PUB TANGO">
+  <circle cx="120" cy="120" r="118" fill="#0B0C0E"/>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#F4F2ED" stroke-width="3"/>
+  <circle cx="120" cy="120" r="104" fill="none" stroke="#F4F2ED" stroke-width="1.2"/>
+  <!-- guitar neck -->
+  <rect x="114.5" y="52" width="11" height="66" fill="#F4F2ED"/>
+  <g stroke="#0B0C0E" stroke-width="1.1">
+    <line x1="114.5" y1="64" x2="125.5" y2="64"/><line x1="114.5" y1="73" x2="125.5" y2="73"/>
+    <line x1="114.5" y1="82" x2="125.5" y2="82"/><line x1="114.5" y1="91" x2="125.5" y2="91"/>
+    <line x1="114.5" y1="100" x2="125.5" y2="100"/><line x1="114.5" y1="109" x2="125.5" y2="109"/>
+  </g>
+  <g fill="#0B0C0E"><circle cx="120" cy="86.5" r="1.3"/><circle cx="120" cy="104.5" r="1.3"/></g>
+  <!-- headstock -->
+  <path d="M112 20 L128 20 C132 20 133 24 132 28 L130.5 50 C130.3 53 128 54.5 125.5 54.5 L114.5 54.5 C112 54.5 109.7 53 109.5 50 L108 28 C107 24 108 20 112 20 Z" fill="#F4F2ED"/>
+  <rect x="110.5" y="51.5" width="19" height="3" fill="#0B0C0E"/>
+  <g fill="#0B0C0E"><circle cx="104.5" cy="27" r="3.2"/><circle cx="103.5" cy="36" r="3.2"/><circle cx="104" cy="45" r="3.2"/>
+  <circle cx="135.5" cy="27" r="3.2"/><circle cx="136.5" cy="36" r="3.2"/><circle cx="136" cy="45" r="3.2"/></g>
+  <g stroke="#F4F2ED" stroke-width="2.2"><line x1="108" y1="27" x2="104.5" y2="27"/><line x1="107.5" y1="36" x2="103.5" y2="36"/><line x1="107.8" y1="45" x2="104" y2="45"/>
+  <line x1="132" y1="27" x2="135.5" y2="27"/><line x1="132.5" y1="36" x2="136.5" y2="36"/><line x1="132.2" y1="45" x2="136" y2="45"/></g>
+  <g stroke="#F4F2ED" stroke-width="0.5" opacity=".8"><line x1="118" y1="54" x2="118" y2="118"/><line x1="119.3" y1="54" x2="119.3" y2="118"/><line x1="120.7" y1="54" x2="120.7" y2="118"/><line x1="122" y1="54" x2="122" y2="118"/></g>
+  <!-- laurel left -->
+  <g fill="none" stroke="#F4F2ED" stroke-width="1.4"><path d="M100 104 C84 96 72 80 70 58"/><path d="M140 104 C156 96 168 80 170 58"/></g>
+  <g fill="#F4F2ED">
+    <ellipse cx="73" cy="62" rx="3" ry="7" transform="rotate(-25 73 62)"/><ellipse cx="80" cy="60" rx="2.6" ry="6.5" transform="rotate(35 80 60)"/>
+    <ellipse cx="76" cy="74" rx="3" ry="7.5" transform="rotate(-35 76 74)"/><ellipse cx="84" cy="72" rx="2.6" ry="6.5" transform="rotate(30 84 72)"/>
+    <ellipse cx="82" cy="86" rx="3" ry="7.5" transform="rotate(-45 82 86)"/><ellipse cx="90" cy="83" rx="2.6" ry="6.5" transform="rotate(25 90 83)"/>
+    <ellipse cx="90" cy="96" rx="3" ry="7" transform="rotate(-55 90 96)"/><ellipse cx="97" cy="92" rx="2.6" ry="6" transform="rotate(20 97 92)"/>
+    <ellipse cx="167" cy="62" rx="3" ry="7" transform="rotate(25 167 62)"/><ellipse cx="160" cy="60" rx="2.6" ry="6.5" transform="rotate(-35 160 60)"/>
+    <ellipse cx="164" cy="74" rx="3" ry="7.5" transform="rotate(35 164 74)"/><ellipse cx="156" cy="72" rx="2.6" ry="6.5" transform="rotate(-30 156 72)"/>
+    <ellipse cx="158" cy="86" rx="3" ry="7.5" transform="rotate(45 158 86)"/><ellipse cx="150" cy="83" rx="2.6" ry="6.5" transform="rotate(-25 150 83)"/>
+    <ellipse cx="150" cy="96" rx="3" ry="7" transform="rotate(55 150 96)"/><ellipse cx="143" cy="92" rx="2.6" ry="6" transform="rotate(-20 143 92)"/>
+  </g>
+  <!-- PUB -->
+  <text x="120" y="150" text-anchor="middle" font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="700" font-size="50" letter-spacing="3" fill="#F4F2ED" stroke="#0B0C0E" stroke-width="7" paint-order="stroke">PUB</text>
+  <!-- TANGO bar -->
+  <rect x="50" y="158" width="140" height="26" fill="#F4F2ED"/>
+  <rect x="53" y="160.5" width="134" height="21" fill="none" stroke="#0B0C0E" stroke-width="1"/>
+  <text x="122" y="177.5" text-anchor="middle" font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="600" font-size="18" letter-spacing="6" fill="#0B0C0E">TANGO</text>
+  <!-- curved lines -->
+  <path d="M78 194 Q120 206 162 194" fill="none" stroke="#F4F2ED" stroke-width="1.6"/>
+  <path d="M90 201 Q120 210 150 201" fill="none" stroke="#F4F2ED" stroke-width="1.1"/>
+  <circle cx="120" cy="212" r="1.8" fill="#C8A45D"/>
+</svg>
+      <div class="pass-meta"><b>Tango Pub</b>Koncertna propusnica<br>Karađorđeva 28 · Kragujevac</div>
+    </div>
+
+    <section class="closed" id="closed">
+      <h1>Novogodišnja svirka</h1>
+      <p>Prevuci prstom preko žica ili pritisni dugme da otvoriš čestitku.</p>
+      <div class="pick-wrap" id="pickWrap" aria-hidden="true">
+        <svg viewBox="0 0 210 230">
+          <path d="M105 8 C160 8 202 30 202 62 C202 116 150 184 116 220 C110 227 100 227 94 220 C60 184 8 116 8 62 C8 30 50 8 105 8 Z" fill="#0B0C0E" stroke="#F4F2ED" stroke-width="4"/>
+          <path d="M105 22 C152 22 188 40 188 64 C188 110 142 172 112 206 C108 210 102 210 98 206 C68 172 22 110 22 64 C22 40 58 22 105 22 Z" fill="none" stroke="#F4F2ED" stroke-width="1.2"/>
+          <g stroke="#F4F2ED" stroke-width="1.5" opacity=".85"><line x1="96" y1="50" x2="96" y2="176"/><line x1="100.5" y1="46" x2="100.5" y2="184"/><line x1="105" y1="44" x2="105" y2="188"/><line x1="109.5" y1="46" x2="109.5" y2="184"/><line x1="114" y1="50" x2="114" y2="176"/></g>
+          <text x="105" y="112" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="40" letter-spacing="3" fill="#F4F2ED" stroke="#0B0C0E" stroke-width="8" paint-order="stroke">2027</text>
+          <rect x="58" y="124" width="94" height="20" fill="#F4F2ED"/>
+          <text x="106" y="139" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-size="13" letter-spacing="4" fill="#0B0C0E">TANGO</text>
+        </svg>
+      </div>
+      <div class="strings" id="strings" role="button" tabindex="0" aria-label="Zasviraj žice da otvoriš čestitku"><span class="str" style="--i:0"><i></i></span><span class="str" style="--i:1"><i></i></span><span class="str" style="--i:2"><i></i></span><span class="str" style="--i:3"><i></i></span><span class="str" style="--i:4"><i></i></span><span class="str" style="--i:5"><i></i></span></div>
+      <p class="hint">Prevuci preko žica</p>
+      <button class="btn" id="play" type="button">Zasviraj za 2027</button>
+      <div class="counter" id="counter" aria-live="polite"></div>
+    </section>
+
+    <section class="opened" id="opened" aria-live="polite">
+      <div class="year">20<span>27</span></div>
+      <h2>Srećna Nova godina!</h2>
+      <p class="sub">Tango Pub vam želi</p>
+      <p class="msg">Neka 2027. bude godina dobrih svirki, punih stolova, pobedničkih kvizova i najboljeg društva. Vidimo se u Tango Pub-u!</p>
+      <div class="gig">
+        <div><b>Fudbalski kviz</b><span>Ponedeljak · 20:00</span></div>
+        <div><b>Svirke uživo</b><span>Petak i subota</span></div>
+        <div><b>Rezervacije</b><span>065 205 71 33</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-line" id="replay" type="button">Zasviraj ponovo</button>
+        <a class="btn" href="./">Pogledaj sajt</a>
+      </div>
+      <div class="sign">Karađorđeva 28 · Kragujevac · @tango.pub</div>
+    </section>
+  </div>
+  <div class="perf b" aria-hidden="true"></div>
+</main>
+<div class="demo">Demo čestitka · WebGlow Studio (@webglowstudioana)</div>
+<script>
+(() => {
+  const card = document.getElementById('card');
+  const strings = document.getElementById('strings');
+  const strs = [...strings.querySelectorAll('.str')];
+  const counter = document.getElementById('counter');
+  const pickWrap = document.getElementById('pickWrap');
+  const stage = document.querySelector('.stage');
+  let played = new Set(), busy = false, ctx = null;
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('span'); s.className = 'spark';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.animationDuration = (5 + Math.random() * 6) + 's';
+    s.style.animationDelay = (-Math.random() * 8) + 's';
+    if (i % 3 === 0) s.style.background = '#F4F2ED';
+    stage.appendChild(s);
+  }
+  const freqs = [82.4, 110, 146.8, 196, 246.9, 329.6];
+  function pluckSound(i) {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = freqs[i];
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.4);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.5);
+    } catch (e) {}
+  }
+  function vibrate(i) {
+    const s = strs[i]; s.classList.remove('vib'); void s.offsetWidth; s.classList.add('vib');
+    pickWrap.classList.add('pluck'); setTimeout(() => pickWrap.classList.remove('pluck'), 250);
+    pluckSound(i);
+  }
+  function open() {
+    if (busy) return; busy = true;
+    document.body.classList.add('open');
+    card.classList.add('open');
+  }
+  function pluck(i, manual) {
+    if (card.classList.contains('open')) { vibrate(i); return; }
+    vibrate(i);
+    played.add(i);
+    counter.textContent = 'Zasvirano žica: ' + played.size + ' / 6';
+    if (played.size >= 6) setTimeout(open, 450);
+  }
+  function strumAll() {
+    if (busy) return;
+    strs.forEach((s, i) => setTimeout(() => { vibrate(i); played.add(i); counter.textContent = 'Zasvirano žica: ' + played.size + ' / 6'; if (i === 5) setTimeout(open, 500); }, i * 110));
+  }
+  let lastIdx = -1, down = false;
+  function idxFromEvent(e) {
+    const r = strings.getBoundingClientRect();
+    const x = (e.clientX - r.left - 26) / (r.width - 52);
+    return Math.max(0, Math.min(5, Math.round(x * 5)));
+  }
+  strings.addEventListener('pointerdown', e => { down = true; lastIdx = idxFromEvent(e); pluck(lastIdx); strings.setPointerCapture && strings.setPointerCapture(e.pointerId); });
+  strings.addEventListener('pointermove', e => { if (!down) return; const i = idxFromEvent(e); if (i !== lastIdx) { const step = i > lastIdx ? 1 : -1; for (let k = lastIdx + step; step > 0 ? k <= i : k >= i; k += step) pluck(k); lastIdx = i; } });
+  window.addEventListener('pointerup', () => { down = false; });
+  strings.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); strumAll(); } });
+  document.getElementById('play').addEventListener('click', strumAll);
+  document.getElementById('replay').addEventListener('click', () => {
+    card.classList.remove('open'); document.body.classList.remove('open');
+    played = new Set(); busy = false; counter.textContent = '';
+    setTimeout(strumAll, 350);
+  });
+})();
+</script>
+</body>
+</html>
