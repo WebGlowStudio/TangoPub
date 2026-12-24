@@ -256,7 +256,7 @@ button.day{cursor:pointer;color:var(--chalk)}
   h1{font-size:54px}
   h1 .outline{-webkit-text-stroke-width:1.5px}
   .lead{font-size:17px}
-  .hero-actions .btn{flex:1 1 150px}
+  .hero-actions .btn{flex:1 1 150px;padding:12px 10px;letter-spacing:.08em;white-space:nowrap}
   .cal{padding:18px 14px}
   .cal-top h3{font-size:23px}
   .cal-dow,.cal-grid{gap:4px}
