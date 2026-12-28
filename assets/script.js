@@ -91,7 +91,7 @@
       '<h3>' + ev.name + '</h3>' +
       '<p class="cd-time">' + icons.clock + 'Početak u ' + ev.time + '</p>' +
       '<p>' + ev.desc + '</p>' +
-      '<a class="btn btn-light" href="tel:+381652057133">Rezerviši sto · 065 205 71 33</a>';
+      '<a class="btn btn-light" href="tel:+381600000000">Rezerviši sto · 060 000 0000</a>';
   }
   function renderList() {
     const { y, m } = range[mi];
@@ -120,14 +120,14 @@
   // floors
   const FL = {
     p: { num: '01', name: 'Prizemlje', tag: 'Šank, bina i svirke', desc: 'Mesto za one koji žele da budu blizu bine i šanka: svirke uživo, utakmice, kviz i točeno pivo na dohvat ruke.', tags: ['Bina', 'Šank', 'Svirke uživo', 'Kviz'], cta: 'Rezerviši u prizemlju' },
-    s: { num: '02', name: 'Sprat', tag: 'Mirniji stolovi za društvo i večeru', desc: 'Sprat je mirniji deo paba, sa stolovima i separeima za društvo, večeru uz Tango burger, picu ili pastu i razgovor bez gužve.', tags: ['Mirniji stolovi', 'Separei', 'Društvo', 'Večera'], cta: 'Rezerviši na spratu' }
+    s: { num: '02', name: 'Sprat', tag: 'Mirniji stolovi za društvo i večeru', desc: 'Sprat je mirniji deo paba, sa stolovima i separeima za društvo, večeru uz Ritam burger, picu ili pastu i razgovor bez gužve.', tags: ['Mirniji stolovi', 'Separei', 'Društvo', 'Večera'], cta: 'Rezerviši na spratu' }
   };
   const flBtns = [...document.querySelectorAll('.fl')];
   const info = document.getElementById('floorInfo');
   function setFloor(b) {
     flBtns.forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
     const f = FL[b.dataset.fl];
-    info.innerHTML = '<p class="floor-num">' + f.num + '</p><h4>' + f.name + '</h4><p class="floor-tag">' + f.tag + '</p><p>' + f.desc + '</p><ul class="floor-tags">' + f.tags.map(t => '<li>' + t + '</li>').join('') + '</ul><a class="btn btn-dark" href="tel:+381652057133">' + f.cta + '</a>';
+    info.innerHTML = '<p class="floor-num">' + f.num + '</p><h4>' + f.name + '</h4><p class="floor-tag">' + f.tag + '</p><p>' + f.desc + '</p><ul class="floor-tags">' + f.tags.map(t => '<li>' + t + '</li>').join('') + '</ul><a class="btn btn-dark" href="tel:+381600000000">' + f.cta + '</a>';
   }
   flBtns.forEach((b, i) => {
     b.addEventListener('click', () => setFloor(b));
